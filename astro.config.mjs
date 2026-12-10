@@ -1,7 +1,9 @@
 import mdx from '@astrojs/mdx'
+import { satteri } from '@astrojs/markdown-satteri'
 import tailwindcss from '@tailwindcss/vite'
 import { transformerMetaHighlight } from '@shikijs/transformers'
 import { defineConfig } from 'astro/config'
+import { satteriMermaidPlugin } from './src/lib/satteri-mermaid.mjs'
 
 export default defineConfig({
   output: 'static',
@@ -12,6 +14,9 @@ export default defineConfig({
     format: 'file',
   },
   markdown: {
+    processor: satteri({
+      mdastPlugins: [satteriMermaidPlugin()],
+    }),
     shikiConfig: {
       themes: {
         light: 'github-light',

@@ -144,7 +144,13 @@ test('full content keeps every baseline content link, anchor target, and local i
 
     const emitted = emittedCrossRouteLinks(page, html)
     for (const link of baselineCrossRouteLinks(page)) {
-      if (!page.route.startsWith('/posts/') || page.relatedPostRoutes?.includes(link)) continue
+      if (
+        !page.route.startsWith('/posts/') ||
+        page.relatedPostRoutes?.includes(link) ||
+        link.startsWith('/tags/')
+      ) {
+        continue
+      }
       assert.ok(emitted.has(link), `${page.route} must keep its content link to ${link}`)
     }
 

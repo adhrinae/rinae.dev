@@ -183,3 +183,27 @@ html.dark pre.astro-code > code > span.highlighted {
     background-color: color-mix(in oklab, var(--reading-highlight) 20%, transparent);
   }
 }
+
+/* Build-time rendered Mermaid diagrams (via pele): keep responsive within the reading column
+   and inherit light/dark theme tokens through CSS variables without client-side JS. */
+.mermaid-diagram {
+  margin-block: 1.5rem;
+  overflow-x: auto;
+  display: flex;
+  justify-content: center;
+  --pele-bg: var(--reading-background);
+  --pele-fg: var(--reading-foreground);
+  --pele-muted: var(--reading-muted);
+  --pele-line: var(--reading-muted);
+  --pele-surface: var(--reading-card);
+  --pele-surface-alt: color-mix(in oklab, var(--reading-foreground) 6%, var(--reading-background));
+  --pele-border: var(--reading-code-border);
+  --pele-accent: var(--reading-highlight);
+  --pele-font: var(--font-sans);
+}
+
+.mermaid-diagram > svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
