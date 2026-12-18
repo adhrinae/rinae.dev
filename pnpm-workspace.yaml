@@ -4,6 +4,13 @@ allowBuilds:
   # Tailwind v4's native engine (`@tailwindcss/vite` dependency) needs its install script to
   # verify/link the platform binary.
   '@tailwindcss/oxide': true
+# Dependabot security alerts: transitive deps pinned below a patched version
+# (svgo -> css-what, @tailwindcss/typography -> postcss-selector-parser,
+# @tailwindcss/oxide -> tar). Remove once upstream allows the patched versions.
+overrides:
+  css-what: ^8.1.0
+  postcss-selector-parser: ^6.1.6
+  tar: ^8.1.9
 # Ticket 14 pins these same-day releases; remove once the versions age past
 # pnpm 12's default minimumReleaseAge.
 minimumReleaseAgeExclude:
